@@ -192,7 +192,7 @@ export const fillInvoiceForm = async (page: Page, inv: Invoice) => {
 
   console.log('Navigating to 전자(세금)계산서 건별발급...');
   await page.getByRole('link', { name: '계산서·영수증·카드' }).click();
-  await page.getByRole('link', { name: '전자(세금)계산서 건별발급' }).click();
+  await page.getByRole('link', { name: '전자(세금)계산서 건별발급', exact: true }).click();
   await page.waitForLoadState('load');
   await page.waitForTimeout(2000);
 
