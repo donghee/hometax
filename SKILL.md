@@ -124,6 +124,18 @@ npx tsx hometax_invoice_pdf.ts <검색어> [출력경로] --type purchase
 
 영수/청구는 `--receipt 청구|영수`로 지정한다(기본값 청구). 사용자가 영수/청구를 말하면 반드시 반영할 것.
 
+개인에게 주민등록번호로 발급할 때는 사업자번호 대신 `--person <성명>`을 쓴다. 번호는 명령 인자로 넘기지 않고 `pass`의 `hometax/rrn/<성명>` 또는 환경변수 `HOMETAX_RRN`에서 읽으며, 없으면 사용자에게 `pass insert hometax/rrn/<성명>`을 직접 실행해 달라고 한다. 주민등록번호를 `recipients.json`이나 저장소 파일에 적지 않는다. 이메일은 `--email`로 지정하고, 생략하면 홈택스가 채운 값을 쓰므로 출력되는 `받는 이메일`을 사용자에게 보여줄 것. 미리보기 스크린샷에는 주민등록번호가 보이므로 다른 곳에 올리지 않는다.
+
+```bash
+# 1) 미리보기
+npx tsx hometax_invoice_create_preview.ts --person 홍길동 "용역비:1:550000" --vat-included --date 2026-09-15 --yes
+
+# 2) 사용자가 제출을 승인한 경우에만 실행 (되돌릴 수 없음)
+npx tsx hometax_invoice_create_submit.ts --person 홍길동 "용역비:1:550000" --vat-included --date 2026-09-15 --yes
+```
+
+사용자가 부가세 포함 금액이라고 하면 `--vat-included`를 붙이고 단가에 받은 금액을 그대로 넣는다(직접 1.1로 나누지 않는다). 품목 합계의 `계산` 버튼으로 여는 '공급가액, 세액 자동계산' 팝업에서 공급가액과 세액을 나눈다. 포함/별도가 불분명하면 사용자에게 물을 것. 미리보기와 제출에 같은 옵션을 써야 한다.
+
 ```bash
 # 1) 미리보기 (기본 동작, 실제 발급/서명 없음)
 npx tsx hometax_invoice_create_preview.ts 1498100925 "F450 드론:1:5000" "배터리:2:2000" --date 2026-09-15 --yes

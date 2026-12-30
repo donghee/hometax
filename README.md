@@ -113,6 +113,13 @@ npx tsx hometax_invoice_create_preview.ts 1498100925 --file items.json
 # 작성일자 지정: YYYY-MM-DD (기본값: 오늘)
 npx tsx hometax_invoice_create_preview.ts 1078641704 "8월 유지보수지급액:1:250000" --date 2026-08-31
 
+# 부가세 포함 금액으로 입력 (홈택스 '공급가액, 세액 자동계산' 팝업으로 공급가액·세액을 나눔)
+npx tsx hometax_invoice_create_preview.ts 1078641704 "용역비:1:550000" --vat-included
+
+# 개인에게 주민등록번호로 발급 (번호는 pass 또는 환경변수 HOMETAX_RRN에서 읽음)
+pass insert hometax/rrn/홍길동   # 최초 1회
+npx tsx hometax_invoice_create_preview.ts --person 홍길동 "용역비:1:550000" --email hong@example.com
+
 # 확인 프롬프트 생략
 npx tsx hometax_invoice_create_preview.ts 1498100925 "용역비:1:500000" --yes
 ```
